@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地球写给人类的一封「情书」，藏了45亿年</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f5f5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #333;
+    line-height: 1.8;
+  }
+  .article-container {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 0;
+  }
+
+  /* ===== 顶部引导关注 ===== */
+  .top-guide {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: #fff;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+  .top-guide span { color: #f39c12; }
+
+  /* ===== 头图区域 ===== */
+  .hero {
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #533483 100%);
+    padding: 60px 30px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.05) 0%, transparent 70%);
+  }
+  .hero-emoji {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+    position: relative;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero .subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 1px;
+    position: relative;
+  }
+  .hero .author-line {
+    margin-top: 24px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    position: relative;
+  }
+
+  /* ===== 音乐卡片 ===== */
+  .music-card {
+    margin: 0 20px;
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid #eee;
+    margin-top: -20px;
+    position: relative;
+    z-index: 2;
+  }
+  .music-card .music-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .music-card .music-info { flex: 1; min-width: 0; }
+  .music-card .music-title { font-size: 14px; font-weight: 600; color: #333; }
+  .music-card .music-artist { font-size: 12px; color: #999; margin-top: 2px; }
+  .music-card .music-tip { font-size: 11px; color: #bbb; text-align: right; }
+
+  /* ===== 正文区域 ===== */
+  .content { padding: 28px 20px 40px; }
+
+  /* 引言 */
+  .intro-block {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-left: 4px solid #f39c12;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    color: #555;
+    letter-spacing: 0.5px;
+  }
+  .intro-block strong { color: #e67e22; }
+
+  /* 小标题 */
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 36px 0 16px;
+    padding-left: 14px;
+    border-left: 4px solid #e74c3c;
+    line-height: 1.4;
+  }
+  .section-title .num {
+    display: inline-block;
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: #fff;
+    width: 28px; height: 28px;
+    line-height: 28px;
+    text-align: center;
+    border-radius: 6px;
+    font-size: 15px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  /* 正文段落 */
+  .content p {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 16px;
+    text-align: justify;
+    letter-spacing: 0.3px;
+  }
+  .content p strong { color: #2c3e50; }
+
+  /* 高亮卡片 */
+  .highlight-card {
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+    border: 1px solid #f0d060;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #8b6914;
+  }
+  .highlight-card .card-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #c0392b;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  /* 知识卡片 */
+  .knowledge-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin: 20px 0;
+    border: 1px solid #e9ecef;
+  }
+  .knowledge-card .kc-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 10px;
+  }
+  .knowledge-card .kc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #e0e0e0;
+    font-size: 14px;
+  }
+  .knowledge-card .kc-item:last-child { border-bottom: none; }
+  .knowledge-card .kc-icon { font-size: 16px; flex-shrink: 0; }
+  .knowledge-card .kc-label { color: #e67e22; font-weight: 600; white-space: nowrap; }
+  .knowledge-card .kc-value { color: #555; }
+
+  /* 引用 */
+  .quote-block {
+    background: #f0f4f8;
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 20px 0;
+    text-align: center;
+    font-size: 15px;
+    color: #5a6a7e;
+    font-style: italic;
+    position: relative;
+  }
+  .quote-block::before {
+    content: '"';
+    font-size: 48px;
+    color: #bdc3c7;
+    position: absolute;
+    top: -10px; left: 16px;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .quote-block .quote-author {
+    font-size: 12px;
+    color: #95a5a6;
+    margin-top: 8px;
+    font-style: normal;
+  }
+
+  /* 图片占位 */
+  .img-placeholder {
+    background: linear-gradient(135deg, #dfe6e9 0%, #b2bec3 100%);
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    margin: 22px 0;
+    color: #636e72;
+    font-size: 13px;
+  }
+  .img-placeholder .img-icon { font-size: 40px; display: block; margin-bottom: 8px; }
+  .img-placeholder .img-caption { font-size: 12px; color: #888; margin-top: 6px; }
+
+  /* 分隔线 */
+  .divider {
+    text-align: center;
+    margin: 28px 0;
+    color: #ccc;
+    font-size: 12px;
+    letter-spacing: 8px;
+  }
+  .divider-dot {
+    text-align: center;
+    margin: 24px 0;
+    color: #ddd;
+    letter-spacing: 6px;
+    font-size: 8px;
+  }
+
+  /* 结尾互动区 */
+  .ending {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 12px;
+    padding: 24px 20px;
+    margin-top: 32px;
+    text-align: center;
+  }
+  .ending .ending-emoji { font-size: 36px; display: block; margin-bottom: 10px; }
+  .ending .ending-text { font-size: 14px; color: #666; margin-bottom: 6px; }
+  .ending .ending-qr {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 14px 30px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: #999;
+  }
+
+  /* 底部引导 */
+  .bottom-guide {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: #999;
+    border-top: 1px solid #f0f0f0;
+    margin-top: 20px;
+  }
+  .bottom-guide .share-btns {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .bottom-guide .share-btn {
+    background: #f5f5f5;
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 12px;
+    color: #666;
+  }
+
+  /* 响应式 */
+  @media (max-width: 480px) {
+    .hero { padding: 44px 20px 34px; }
+    .hero h1 { font-size: 22px; }
+    .section-title { font-size: 18px; }
+    .content p { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="article-container">
+
+  <!-- 顶部引导关注 -->
+  <div class="top-guide">
+    📌 <span>点击蓝字关注</span>，解锁更多地球秘密 🔍
+  </div>
+
+  <!-- 头图 -->
+  <div class="hero">
+    <span class="hero-emoji">🌍</span>
+    <h1>地球写给人类的一封「情书」<br>藏了45亿年</h1>
+    <p class="subtitle">—— 你脚下的每一寸土地，都是一部史诗</p>
+    <p class="author-line">地质探索者 · 原创 &nbsp;|&nbsp; 阅读 10w+</p>
+  </div>
+
+  <!-- 音乐卡片 -->
+  <div class="music-card">
+    <div class="music-icon">🎵</div>
+    <div class="music-info">
+      <div class="music-title">Planet Earth</div>
+      <div class="music-artist">Hans Zimmer · BBC Earth</div>
+    </div>
+    <div class="music-tip">点击播放 ▶</div>
+  </div>
+
+  <!-- 正文 -->
+  <div class="content">
+
+    <!-- 引言 -->
+    <div class="intro-block">
+      <strong>你有没有想过——</strong>你脚下踩着的这块石头，可能见证过恐龙的诞生与灭绝，经历过大陆的分分合合，甚至来自地心深处3000公里的熔炉？<br><br>
+      今天，让我们一起翻开地球这本<strong>写了45亿年的日记</strong>，读一读那些藏在地层里的秘密。
+    </div>
+
+    <!-- 第一章 -->
+    <div class="section-title">
+      <span class="num">01</span>地球的「身份证」：一块石头的自述
+    </div>
+
+    <p>
+      如果有人问你「地球多少岁」，答案很简单：<strong>约45.4亿年</strong>。
+    </p>
+
+    <p>
+      但你知道吗？这个数字并不是来自地球本身。因为地球表面的岩石在板块运动中不断被<strong>「回收」</strong>——旧的沉入地幔，新的从火山喷出——地球上最古老的岩石只有约40亿年。
+    </p>
+
+    <!-- 图片占位 -->
+    <div class="img-placeholder">
+      <span class="img-icon">🗿</span>
+      此处插入：澳大利亚杰克山的锆石晶体照片
+      <div class="img-caption">▲ 地球上最古老的矿物——44亿年前的锆石晶体，发现于澳大利亚西部</div>
+    </div>
+
+    <p>
+      那么45.4亿年这个数字是怎么来的？答案是——<strong>陨石</strong>。科学家通过测量坠落到地球的陨石中放射性同位素的衰变，反推出了太阳系和地球形成的年代。换句话说，<strong>地球的「身份证」是太空快递送来的</strong>。
+    </p>
+
+    <!-- 知识卡片 -->
+    <div class="knowledge-card">
+      <div class="kc-title">🔬 地质年代速查表</div>
+      <div class="kc-item">
+        <span class="kc-icon">🪨</span>
+        <span class="kc-label">冥古宙</span>
+        <span class="kc-value">45.4–40亿年前 · 地狱般的地球，岩浆海洋覆盖全球</span>
+      </div>
+      <div class="kc-item">
+        <span class="kc-icon">🦠</span>
+        <span class="kc-label">太古宙</span>
+        <span class="kc-value">40–25亿年前 · 最早的生命——细菌和古菌出现</span>
+      </div>
+      <div class="kc-item">
+        <span class="kc-icon">🌿</span>
+        <span class="kc-label">元古宙</span>
+        <span class="kc-value">25–5.4亿年前 · 大气中氧气积累，多细胞生物爆发</span>
+      </div>
+      <div class="kc-item">
+        <span class="kc-icon">🦕</span>
+        <span class="kc-label">显生宙</span>
+        <span class="kc-value">5.4亿年前至今 · 生命大爆发，恐龙称霸，人类登场</span>
+      </div>
+    </div>
+
+    <div class="divider-dot">● ● ●</div>
+
+    <!-- 第二章 -->
+    <div class="section-title">
+      <span class="num">02</span>地球上最「离谱」的地质奇观
+    </div>
+
+    <p>
+      地球从来不是一个安分守己的星球。它的表面一直在移动、碰撞、撕裂。下面这几个地质奇观，每一个都让人怀疑——<strong>这真的是在地球上？</strong>
+    </p>
+
+    <!-- 奇观1 -->
+    <p>
+      <strong>🏜️ 撒哈拉之眼（理查特结构）· 毛里塔尼亚</strong>
+    </p>
+    <p>
+      从太空俯瞰撒哈拉沙漠，你会看到一个巨大的「蓝眼睛」凝视着你。这个直径约50公里的同心圆结构，曾一度被认为是陨石坑。但地质学家告诉我们：<strong>这是一个被侵蚀了上亿年的穹隆构造</strong>——曾经隆起的地层被风沙一层层削平，露出了如今这个如同年轮般的完美圆形。
+    </p>
+
+    <div class="highlight-card">
+      <div class="card-label">💡 冷知识</div>
+      宇航员在太空中用撒哈拉之眼作为导航地标——它太显眼了，从空间站上肉眼就能看到。
+    </div>
+
+    <!-- 奇观2 -->
+    <p>
+      <strong>🌈 张掖丹霞地貌 · 中国甘肃</strong>
+    </p>
+    <p>
+      你见过彩色的山吗？张掖的丹霞地貌像一条巨大的「彩虹」铺在大地上。这些红、黄、橙、白相间的条纹，是<strong>白垩纪时期的砂岩和泥岩</strong>在氧化铁等矿物染色下形成的。经过2400万年的挤压、抬升和风化，最终成为今天这个「上帝打翻的调色盘」。
+    </p>
+
+    <!-- 图片占位 -->
+    <div class="img-placeholder">
+      <span class="img-icon">🏔️</span>
+      此处插入：甘肃张掖丹霞地貌航拍图
+      <div class="img-caption">▲ 张掖丹霞——被《中国国家地理》评为"中国最美的七大丹霞"之一</div>
+    </div>
+
+    <!-- 奇观3 -->
+    <p>
+      <strong>🔮 巨人之路（Giant's Causeway）· 北爱尔兰</strong>
+    </p>
+    <p>
+      四万多根规则的六边形玄武岩石柱排列在海边，整齐得像人工铺设的地砖。传说是巨人修筑的跨海之路，但地质学的解释更为魔幻：<strong>6000万年前火山喷发的玄武岩熔岩流，在冷却过程中均匀收缩</strong>，形成了这些几乎完美的六边形柱体。大自然才是最伟大的几何学家。
+    </p>
+
+    <div class="divider-dot">● ● ●</div>
+
+    <!-- 第三章 -->
+    <div class="section-title">
+      <span class="num">03</span>中国的地质「天团」：这5个地方一生必去
+    </div>
+
+    <p>
+      中国是世界上地质景观最丰富的国家之一。从世界屋脊到热带喀斯特，从戈壁沙漠到火山地貌——<strong>几乎所有的地质类型，都能在中国找到教科书级别的样本</strong>。
+    </p>
+
+    <div class="knowledge-card">
+      <div class="kc-title">📍 中国地质景观 Top 5</div>
+      <div class="kc-item">
+        <span class="kc-icon">🥇</span>
+        <span class="kc-label">张家界 · 湖南</span>
+        <span class="kc-value">石英砂岩峰林，3.8亿年沉积史的见证</span>
+      </div>
+      <div class="kc-item">
+        <span class="kc-icon">🥈</span>
+        <span class="kc-label">桂林漓江 · 广西</span>
+        <span class="kc-value">喀斯特地貌教科书，石灰岩被水溶蚀2亿年</span>
+      </div>
+      <div class="kc-item">
+        <span class="kc-icon">🥉</span>
+        <span class="kc-label">九寨沟 · 四川</span>
+        <span class="kc-value">冰川遗迹+钙华地貌，青藏高原抬升的产物</span>
+      </div>
+      <div class="kc-item">
+        <span class="kc-icon">🏅</span>
+        <span class="kc-label">长白山天池 · 吉林</span>
+        <span class="kc-value">中国最深的火山口湖，最近一次喷发在1903年</span>
+      </div>
+      <div class="kc-item">
+        <span class="kc-icon">🏅</span>
+        <span class="kc-label">敦煌雅丹 · 甘肃</span>
+        <span class="kc-value">风蚀地貌"魔鬼城"，罗布泊边缘的荒凉美学</span>
+      </div>
+    </div>
+
+    <div class="divider-dot">● ● ●</div>
+
+    <!-- 第四章 -->
+    <div class="section-title">
+      <span class="num">04</span>你每天踩过的石头，可能比你爷爷的爷爷还老
+    </div>
+
+    <p>
+      我们总以为地质是遥远的事情——是深山里的科考队，是实验室里的光谱分析。但实际上，<strong>地质就在你身边</strong>。
+    </p>
+
+    <p>
+      你小区门口那块铺路的花岗岩，可能形成于<strong>2亿年前的三叠纪</strong>，那时恐龙刚刚开始统治地球。你家厨房台面的大理石，可能是<strong>5亿年前</strong>在海底沉积的石灰岩变质而来，每一道纹理都是一次板块碰撞的「淤青」。
+    </p>
+
+    <div class="quote-block">
+      我们不是地球的主人，我们只是她45亿年漫长历史中，最后一秒钟才出现的过客。
+      <div class="quote-author">—— 一位地质学家的田野笔记</div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="card-label">🔍 生活中的地质学</div>
+      <strong>下次出门散步的时候，试着低头看一眼脚下的石头。</strong><br>
+      · 灰色的、有小亮片的 → 可能是花岗岩（岩浆在地下缓慢冷却形成）<br>
+      · 一层一层的、能用手剥开的 → 可能是页岩（远古湖泊底部的泥土变质）<br>
+      · 白色或灰色、遇酸会冒泡的 → 石灰岩（亿万年前的海底贝壳堆积而成）
+    </div>
+
+    <div class="divider-dot">● ● ●</div>
+
+    <!-- 第五章 -->
+    <div class="section-title">
+      <span class="num">05</span>地球的未来：板块还在动
+    </div>
+
+    <p>
+      地质不是「过去完成时」，它是<strong>「现在进行时」</strong>。
+    </p>
+
+    <p>
+      大西洋正在以每年<strong>2.5厘米</strong>的速度扩张——和你指甲生长的速度差不多。太平洋则在不断缩小。按照这个趋势，大约<strong>2.5亿年后</strong>，地球上的大陆将再次汇聚在一起，形成一个全新的「终极盘古大陆」（Pangea Proxima）。
+    </p>
+
+    <p>
+      到那个时候，上海和纽约可能会肩并肩，而你现在住的地方，可能在北极圈里，也可能在赤道上——<strong>地球的未来，比科幻小说还要科幻</strong>。
+    </p>
+
+    <!-- 图片占位 -->
+    <div class="img-placeholder">
+      <span class="img-icon">🗺️</span>
+      此处插入：未来2.5亿年"终极盘古大陆"模拟图
+      <div class="img-caption">▲ 科学家预测2.5亿年后地球大陆将再次合为一体</div>
+    </div>
+
+    <div class="divider">🌍 ⛏️ 🔬 🦕 💎</div>
+
+    <!-- 结尾互动区 -->
+    <div class="ending">
+      <span class="ending-emoji">📝</span>
+      <p class="ending-text"><strong>今日互动话题</strong></p>
+      <p class="ending-text">你去过哪些让你惊叹的地质景观？</p>
+      <p class="ending-text">欢迎在评论区分享你的「地质旅行故事」👇</p>
+
+      <div class="ending-qr">
+        🔍 长按识别二维码<br>关注我们，每周探索地球秘密
+      </div>
+    </div>
+
+    <!-- 底部引导 -->
+    <div class="bottom-guide">
+      <p>如果觉得今天的「地球情书」还不错</p>
+      <p><strong>点个「在看」</strong>，分享给更多热爱地球的朋友 💚</p>
+      <div class="share-btns">
+        <span class="share-btn">👍 点赞</span>
+        <span class="share-btn">👀 在看</span>
+        <span class="share-btn">🔗 分享</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
